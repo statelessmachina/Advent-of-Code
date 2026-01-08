@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import sys
+import re
 from math import prod
 
 def collapse_list(iterable: list[int]) -> int:
@@ -9,22 +10,41 @@ def collapse_list(iterable: list[int]) -> int:
     else:
         return sum(iterable[:-1])
 
-def main(input_file):
+def main(input_file, part2):
     answer = 0
+
     with open(input_file, 'r') as input:
-        input_array = list(list(line.replace('\n','').rsplit() for line in input))
-        number_array = list(list(map(int, input_array[row])) for row in range(len(input_array[:-1])))
-        number_array.append(input_array[-1])
-        input_array = list(zip(*number_array))
+        if part2:
+
+            input_array = list(line.replace('\n','') for line in input)
+            operators = re.findall(r'[^ ]{1}\s+', input_array[-1])
+            print(f"{input_array=}\n{operators=}")
+
+            for line in input_array:
+                print(line)
+
+            print(*operators, sep='')
+            
+            return answer
         
-        number_array = list()
-        for line in input_array:
-            number_array.append(collapse_list(line))
+        else:
+            input_array = list(line.replace('\n','').split() for line in input)
+            number_array = list(list(map(int, row)) for row in input_array[:-1])
+            number_array.append(input_array[-1])
+            print(f"{input_array=}\n{number_array=}")
 
-        number_array.append('+')
+            input_array = list(zip(*number_array))
+            
+            number_array = list()
+            for line in input_array:
+                number_array.append(collapse_list(line))
 
-        return collapse_list(number_array)
+            number_array.append('+')
+
+            return collapse_list(number_array)
         
 
 if __name__ == "__main__":
-    print(main(sys.argv[1]))
+    part2 = True if len(sys.argv) > 2 and sys.argv[2] == "part2" else False
+    #print(main(sys.argv[1], part2))
+    main(sys.argv[1], part2)
