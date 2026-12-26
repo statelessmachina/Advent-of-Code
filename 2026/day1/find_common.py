@@ -22,12 +22,12 @@ def main(input_file, part2):
             id_keys = list(id_dict)
                 
         if part2:
-            lowest3 = False
+            highest3 = False
 
         else:
-            lowest3 = True
+            highest3 = True
 
-        sorted_id_list = sorted(id_dict, key=lambda member: id_dict[member], reverse=lowest3)
+        sorted_id_list = sorted(id_dict, key=lambda member: id_dict[member], reverse=highest3)
 
         for id_num in sorted_id_list[:3]:
             answer *= id_num
