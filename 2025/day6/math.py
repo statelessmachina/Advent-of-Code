@@ -16,14 +16,20 @@ def main(input_file, part2):
     with open(input_file, 'r') as input:
         if part2:
 
-            input_array = list(line.replace('\n','') for line in input)
-            operators = re.findall(r'[^ ]{1}\s+', input_array[-1])
+            input_array = list(line.replace('\n',' ') for line in input)
+            temp_operators = re.findall(r'[^ ]{1}\s+', input_array[-1])
+            operators = list()
+            for i in range(len(temp_operators)-1):
+                operators.append(temp_operators[i][:-1])
+            operators.append(temp_operators[-1])
             print(f"{input_array=}\n{operators=}")
+            for col in operators:
+                print(f"{col} {len(col)}")
 
-            for line in input_array:
-                print(line)
+            #for line in input_array:
+            #    print(line)
 
-            print(*operators, sep='')
+            #print(*operators, sep='')
             
             return answer
         

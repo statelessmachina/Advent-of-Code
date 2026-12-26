@@ -23,6 +23,7 @@ def min_max(range1: range, range2: range) -> range:
     return range(min(start1,start2), max(end1, end2)+1)
 
 answer = 0
+count_ranges = 0
 if len(sys.argv) > 2:
     with open(sys.argv[1], 'r') as ranges, open(sys.argv[2], 'r') as ingredients:
         fresh_list = list()
@@ -47,25 +48,21 @@ else:
         fresh_queue = deque()
         for line in ranges:
             new_range = list(int(i.strip('\n')) for i in line.split("-"))
-            new_range[1] = new_range[1] + 1
-            fresh_queue.append(range(*new_range))
+            fresh_queue.append(new_range)
             fresh_queue = deque(sorted(fresh_queue, key= lambda x: x[0]))
 
-        final_ranges = list()
-        mod_range = range(0)
+        print(f"{fresh_queue=}")
+
+        current_range=list()
         while fresh_queue:
-            current_range = fresh_queue.popleft()
-            #print(f"\n{mod_range=}\n{current_range=}")
-            if is_overlapping(current_range, mod_range):
-                mod_range = min_max(current_range, mod_range)
+            
 
-            else:
-                final_ranges.append(mod_range)
-                answer += len(mod_range)
-                mod_range = current_range
 
-        final_ranges.append(mod_range)
-        answer += len(mod_range)
 
-        print(answer)
-        print(f"\n{final_ranges=}")
+        #for num_range in final_ranges:
+        #    answer += len(num_range)
+        #    count_ranges += 1
+        #    print(f"\n{num_range=}\n{answer=}\n{count_ranges=}")
+
+        #print(answer)
+        #print(f"\n{final_ranges=}")
