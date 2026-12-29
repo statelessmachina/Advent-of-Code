@@ -1,1 +1,1 @@
-I'm learning Python and decided to try [Advent Of Code](https://adventofcode.com/).
+I'm learning Python and Bash by doing [Advent Of Code](https://adventofcode.com/).
