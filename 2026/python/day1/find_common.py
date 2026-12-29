@@ -8,19 +8,13 @@ def main(input_file, part2):
 
         answer = 1
         id_dict = dict()
-        id_keys = list(id_dict)
 
+        # populate id count dictionary
         for line in file:
             id_number = int(line[:-1])
-
-            if id_number in id_keys:
-                id_dict[id_number] += 1
-
-            else:
-                id_dict[id_number] = 1
+            id_dict[id_number] = id_dict.setdefault(id_number, 0) + 1
             
-            id_keys = list(id_dict)
-                
+        # check if getting 3 highest or 3 lowest
         if part2:
             highest3 = False
 
@@ -29,6 +23,7 @@ def main(input_file, part2):
 
         sorted_id_list = sorted(id_dict, key=lambda member: id_dict[member], reverse=highest3)
 
+        # collapse list of highest/lowest 3
         for id_num in sorted_id_list[:3]:
             answer *= id_num
 
