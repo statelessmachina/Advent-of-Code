@@ -9,7 +9,6 @@ def get_distance(sequence_list, in_dict, in_start):
     for station in sequence_list:
         distance += distance_dict[start][station]
         start = station
-    
     return distance
 
 def get_sorted_sequence(in_sequence, in_dict):
